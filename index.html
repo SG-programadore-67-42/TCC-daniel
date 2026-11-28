@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Abóboras do Continente</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde: #24452b;
+      --verde-claro: #496b42;
+      --laranja: #e88732;
+      --creme: #faf5e9;
+      --marrom: #493626;
+    }
+
+    body {
+      background-color: var(--creme);
+      color: var(--marrom);
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      background-color: var(--creme);
+      padding: 12px 0;
+      border-bottom: 1px solid #e9dfcc;
+    }
+
+    .navbar-brand img {
+      width: 85px;
+      height: 70px;
+      object-fit: contain;
+    }
+
+    .navbar .nav-link {
+      color: var(--verde);
+      font-weight: 600;
+      margin-left: 15px;
+    }
+
+    .navbar .nav-link:hover {
+      color: var(--laranja);
+    }
+
+    .btn-nav {
+      background-color: var(--verde);
+      color: white;
+      border-radius: 30px;
+      padding: 10px 22px;
+      margin-left: 20px;
+    }
+
+    .btn-nav:hover {
+      background-color: var(--laranja);
+      color: white;
+    }
+
+
+    /* BANNER */
+
+    .hero {
+      padding: 85px 0;
+      background-color: #f1e8d5;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      color: var(--verde);
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #665743;
+      max-width: 480px;
+    }
+
+    .hero img {
+      max-width: 380px;
+      width: 100%;
+      filter: drop-shadow(0 15px 12px #59432230);
+    }
+
+    .subtitulo {
+      color: var(--laranja);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    .btn-comprar {
+      background-color: var(--laranja);
+      color: white;
+      border-radius: 30px;
+      padding: 14px 30px;
+      font-weight: bold;
+      border: none;
+    }
+
+    .btn-comprar:hover {
+      background-color: var(--verde);
+      color: white;
+    }
+
+
+    /* FAIXA DECORATIVA */
+
+    .faixa {
+      background-color: var(--verde);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+
+    /* PRODUTOS */
+
+    .catalogo {
+      padding: 90px 0;
+    }
+
+    .catalogo h2 {
+      font-size: 42px;
+      color: var(--verde);
+      font-weight: bold;
+    }
+
+    .produto {
+      margin-bottom: 35px;
+    }
+
+    .produto img {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      background-color: #f1e8d5;
+      border-radius: 12px;
+      padding: 15px;
+      transition: 0.3s;
+    }
+
+    .produto img:hover {
+      transform: scale(1.04);
+    }
+
+    .produto h4 {
+      color: var(--verde);
+      font-weight: bold;
+      margin-top: 18px;
+    }
+
+    .produto p {
+      color: #75644f;
+    }
+
+    .produto a {
+      color: var(--laranja);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .produto a:hover {
+      color: var(--verde);
+    }
+
+
+    /* HISTÓRIA */
+
+    .historia {
+      background-color: #e9dfc9;
+      padding: 85px 0;
+    }
+
+    .historia img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .historia h2 {
+      color: var(--verde);
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    .historia p {
+      line-height: 1.8;
+      color: #665743;
+      font-size: 17px;
+    }
+
+
+    /* DESTAQUE */
+
+    .destaque {
+      padding: 85px 0;
+      text-align: center;
+    }
+
+    .destaque h2 {
+      color: var(--verde);
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .destaque img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 25px;
+    }
+
+
+    /* CONTATO */
+
+    .contato {
+      background-color: var(--verde);
+      color: white;
+      padding: 75px 0;
+      text-align: center;
+    }
+
+    .contato h2 {
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .contato p {
+      color: #e1e8dc;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+      background-color: #172e1c;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    footer p {
+      margin-bottom: 5px;
+      color: #c6d0c2;
+    }
+
+
+    /* CELULAR */
+
+    @media (max-width: 768px) {
+
+      .hero {
+        text-align: center;
+        padding: 55px 0;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero img {
+        margin-top: 35px;
+        max-width: 280px;
+      }
+
+      .catalogo h2 {
+        font-size: 32px;
+      }
+
+      .historia {
+        text-align: center;
+      }
+
+      .historia h2 {
+        margin-top: 25px;
+        font-size: 32px;
+      }
+
+    }
+  </style>
+
+</head>
+
+<body>
+
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+
+    <div class="container">
+
+      <a class="navbar-brand" href="#inicio">
+        <img src="images/Logo Abobora.png" alt="Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+          <li class="nav-item">
+            <a class="nav-link" href="#inicio">Início</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#produtos">Produtos</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#historia">Nossa história</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#contato">Contato</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#produtos" class="btn btn-nav">
+              Comprar
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+
+  <!-- BANNER -->
+
+  <section class="hero" id="inicio">
+
+    <div class="container">
+
+      <div class="row align-items-center">
+
+        <div class="col-md-7">
+
+          <span class="subtitulo">
+            O mundo das abóboras
+          </span>
+
+          <h1 class="mt-3">
+            Um continente
+            de sabores!
+          </h1>
+
+          <p class="mt-4">
+            Descubra um universo de abóboras,
+            variedades especiais e produtos
+            deliciosos. Aqui, cada abóbora
+            tem seu lugar!
+          </p>
+
+          <a href="#produtos" class="btn btn-comprar mt-3">
+            Explorar produtos →
+          </a>
+
+        </div>
+
+
+        <div class="col-md-5 text-center">
+
+          <img src="images/logo_mascote.jpg" alt="Mascote Abóboras do Continente">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- FAIXA -->
+
+  <section class="faixa">
+
+    🎃 QUALIDADE • VARIEDADE • SABOR • DIVERSÃO 🎃
+
+  </section>
+
+
+
+  <!-- CATÁLOGO -->
+
+  <section class="catalogo" id="produtos">
+
+    <div class="container">
+
+      <div class="row mb-5">
+
+        <div class="col-md-8">
+
+          <span class="subtitulo">
+            Nosso catálogo
+          </span>
+
+          <h2 class="mt-2">
+            Escolha sua favorita.
+          </h2>
+
+          <p>
+            Conheça nossas variedades e descubra
+            tudo o que o universo das abóboras oferece.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="row g-4">
+
+        <!-- MORANGA -->
+
+        <div class="col-md-4 produto">
+
+          <img src="images/abobora_moranga.jpg" alt="Abóbora Moranga">
+
+          <h4>Abóbora Moranga</h4>
+
+          <p>
+            Uma clássica variedade cheia de sabor.
+          </p>
+
+          <a href="#contato">
+            Saiba mais →
+          </a>
+
+        </div>
+
+
+        <!-- CABOTIA -->
+
+        <div class="col-md-4 produto">
+
+          <img src="images/abobora_cabotiá.jpg" alt="Abóbora Cabotiá">
+
+          <h4>Abóbora Cabotiá</h4>
+
+          <p>
+            Sabor marcante para suas receitas.
+          </p>
+
+          <a href="#contato">
+            Saiba mais →
+          </a>
+
+        </div>
+
+
+        <!-- PESCOÇO -->
+
+        <div class="col-md-4 produto">
+
+          <img src="images/abobora_pescoço.jpg" alt="Abóbora de Pescoço">
+
+          <h4>Abóbora de Pescoço</h4>
+
+          <p>
+            Versátil e perfeita para a cozinha.
+          </p>
+
+          <a href="#contato">
+            Saiba mais →
+          </a>
+
+        </div>
+
+
+        <!-- SEMENTES -->
+
+        <div class="col-md-4 produto">
+
+          <img src="images/sementes_abobora.jpg" alt="Sementes de Abóbora">
+
+          <h4>Sementes de Abóbora</h4>
+
+          <p>
+            Pequenas sementes, grandes possibilidades.
+          </p>
+
+          <a href="#contato">
+            Saiba mais →
+          </a>
+
+        </div>
+
+
+        <!-- GELEIA -->
+
+        <div class="col-md-4 produto">
+
+          <img src="images/geleia_abobora.jpg" alt="Geleia de Abóbora">
+
+          <h4>Geleia de Abóbora</h4>
+
+          <p>
+            Um toque doce e especial para sua mesa.
+          </p>
+
+          <a href="#contato">
+            Saiba mais →
+          </a>
+
+        </div>
+
+
+        <!-- DECORACAO -->
+
+        <div class="col-md-4 produto">
+
+          <img src="images/decoracao_aboboras.jpg" alt="Decoração de abóboras">
+
+          <h4>Nosso universo</h4>
+
+          <p>
+            Um mundo inteiro dedicado às abóboras.
+          </p>
+
+          <a href="#historia">
+            Conheça nossa marca →
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- NOSSA HISTORIA -->
+
+  <section class="historia" id="historia">
+
+    <div class="container">
+
+      <div class="row align-items-center">
+
+        <div class="col-md-6">
+
+          <img src="images/secao_nossa_historia.jpg" alt="Nossa história">
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <span class="subtitulo">
+            Muito prazer!
+          </span>
+
+          <h2 class="mt-3">
+            Muito mais que abóboras.
+          </h2>
+
+          <p class="mt-4">
+
+            A Abóboras do Continente nasceu
+            de uma paixão muito especial:
+            o incrível mundo das abóboras!
+
+          </p>
+
+          <p>
+
+            Nosso objetivo é apresentar
+            variedades, produtos e experiências
+            para quem também aprecia esse
+            fruto tão versátil.
+
+          </p>
+
+          <p class="fw-bold">
+            Abóboras do Continente:
+            onde cada abóbora tem seu lugar!
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- DESTAQUE -->
+
+  <section class="destaque">
+
+    <div class="container">
+
+      <span class="subtitulo">
+        Nosso diferencial
+      </span>
+
+      <h2 class="mt-2 mb-4">
+        Um mundo de possibilidades.
+      </h2>
+
+      <img src="images/banner_principal.jpg" alt="Universo das Abóboras" style="max-width: 850px;">
+
+      <p class="mt-3">
+        Explore, descubra e apaixone-se pelo universo das abóboras!
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- CONTATO -->
+
+  <section class="contato" id="contato">
+
+    <div class="container">
+
+      <h2>
+        Vamos conversar?
+      </h2>
+
+      <p class="mt-3">
+        Ficou interessado em nossos produtos?
+        Entre em contato conosco!
+      </p>
+
+      <a href="mailto:contato@exemplo.com" class="btn btn-comprar mt-3">
+
+        Entre em contato →
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- RODAPE -->
+
+  <footer>
+
+    <div class="container">
+
+      <h5>
+        🎃 Abóboras do Continente
+      </h5>
+
+      <p>
+        Onde cada abóbora tem seu lugar!
+      </p>
+
+      <hr>
+
+      <p class="small">
+        © 2026 Abóboras do Continente.
+        Todos os direitos reservados.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+
+  <!-- BOOTSTRAP JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
